@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bkowcfevjyrd4"]
+
+[ext_resource type="Texture2D" uid="uid://c8pq6vxc86haa" path="res://cucumber/meowe.1.png" id="1_3jg75"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3jg75"]
+size = Vector2(853, 649)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=370938562]
+
+[node name="Meowe_1" type="Sprite2D" parent="." unique_id=372993910]
+texture = ExtResource("1_3jg75")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1305884135]
+position = Vector2(-24.5, 17.5)
+shape = SubResource("RectangleShape2D_3jg75")

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://btfu6syeqt1u8"]
+
+[node name="ExplosionEffect" type="GPUParticles2D" unique_id=1987027847]
+emitting = false
+lifetime = 0.5
+one_shot = true
+trail_enabled = true

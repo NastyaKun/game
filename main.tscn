@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://b5hiu1w3enjjp"]
+
+[ext_resource type="Script" uid="uid://bvqkhkap5ow4h" path="res://scripts/main.gd" id="1_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://bhwuur3dqf20j" path="res://textures/enemies.webp" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://wua3hlpohp2k" path="res://мишень.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://3o61m4sur67g" path="res://player.tscn" id="3_1bvp3"]
+[ext_resource type="Script" uid="uid://l7domw2p0b1i" path="res://camera.gd" id="4_5vw27"]
+[ext_resource type="Script" uid="uid://cjeiy5spyuj24" path="res://scripts/ui.gd" id="5_lquwl"]
+[ext_resource type="AudioStream" uid="uid://daw4cl4m2ovfp" path="res://sounds/background.mp3" id="6_272bh"]
+[ext_resource type="AudioStream" uid="uid://ovjxwuu4jbtw" path="res://sounds/gap.mp3" id="7_5vw27"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_lquwl"]
+font_color = Color(0, 0, 0, 1)
+outline_color = Color(0, 0, 0, 1)
+
+[node name="main" type="Node2D" unique_id=2062346788]
+position = Vector2(527, 312)
+script = ExtResource("1_1bvp3")
+player_scene = ExtResource("3_1bvp3")
+enemy_scene = ExtResource("2_h2yge")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=1916470067]
+
+[node name="ParallaxLayer3" type="ParallaxLayer" parent="ParallaxBackground" unique_id=599202061]
+position = Vector2(527, 312)
+motion_scale = Vector2(0.8, 0.8)
+
+[node name="I" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer3" unique_id=803483062]
+position = Vector2(54.000004, 7.500012)
+scale = Vector2(2.4300625, 2.078125)
+texture = ExtResource("1_ig7tw")
+
+[node name="I2" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer3" unique_id=1857476272]
+position = Vector2(54, 7.5)
+scale = Vector2(2.4300625, 2.078125)
+texture = ExtResource("1_ig7tw")
+
+[node name="ParallaxLayer2" type="ParallaxLayer" parent="ParallaxBackground" unique_id=407163688]
+position = Vector2(527, 312)
+motion_scale = Vector2(0.5, 0.5)
+
+[node name="I" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer2" unique_id=1912600349]
+position = Vector2(54.000004, 7.500012)
+scale = Vector2(2.4300625, 2.078125)
+texture = ExtResource("1_ig7tw")
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=33056423]
+position = Vector2(527, 312)
+motion_scale = Vector2(0.2, 0.2)
+
+[node name="back" type="Node2D" parent="." unique_id=851895615]
+
+[node name="I3" type="Sprite2D" parent="back" unique_id=1665712354]
+position = Vector2(56, 14)
+scale = Vector2(2.4300625, 2.078125)
+texture = ExtResource("1_ig7tw")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2134062670]
+position = Vector2(52, 4)
+position_smoothing_enabled = true
+script = ExtResource("4_5vw27")
+
+[node name="Player" parent="." unique_id=2117133998 instance=ExtResource("3_1bvp3")]
+position = Vector2(10, 201)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=371228359]
+script = ExtResource("5_lquwl")
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=1924396471]
+anchors_preset = -1
+anchor_left = -0.57
+anchor_top = -0.005
+anchor_right = -0.475
+anchor_bottom = 0.35
+offset_left = 718.64
+offset_top = 25.24
+offset_right = 829.64
+offset_bottom = 63.239975
+scale = Vector2(2, 2)
+text = "Score: 0"
+label_settings = SubResource("LabelSettings_lquwl")
+metadata/_edit_use_anchors_ = true
+
+[node name="HealthLabel" type="Label" parent="UI" unique_id=1819506824]
+offset_left = 49.0
+offset_top = 100.0
+offset_right = 107.0
+offset_bottom = 123.0
+scale = Vector2(2, 2)
+text = "❤️ x 3"
+metadata/_edit_use_anchors_ = true
+
+[node name="GameOverScreen" type="ColorRect" parent="UI" unique_id=386456866]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1205.0
+offset_bottom = 823.0
+scale = Vector2(2, 2)
+color = Color(0, 0, 0, 1)
+
+[node name="GAME OVER" type="Label" parent="UI/GameOverScreen" unique_id=1286203479]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+scale = Vector2(3, 3)
+text = "GAME OVER"
+
+[node name="RestartButton" type="Button" parent="UI/GameOverScreen" unique_id=311389956]
+layout_mode = 1
+anchors_preset = -1
+offset_right = 8.0
+offset_bottom = 8.0
+scale = Vector2(2, 2)
+text = "RESTART"
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=849440593]
+stream = ExtResource("6_272bh")
+volume_db = -10.0
+autoplay = true
+
+[node name="CollisionSound" type="AudioStreamPlayer" parent="Music" unique_id=1654137742 groups=["collision_sound"]]
+stream = ExtResource("7_5vw27")
+volume_db = -21.345

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://ds8thaan0n5yp"]
+
+[ext_resource type="Texture2D" uid="uid://cb4iapukfckmh" path="res://cucumber/pup.1.png" id="1_cn7cd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_44mcj"]
+size = Vector2(455, 72.5)
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=63103354]
+
+[node name="Pup_1" type="Sprite2D" parent="." unique_id=1511203840]
+texture = ExtResource("1_cn7cd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=537301917]
+position = Vector2(0.5, 1.75)
+shape = SubResource("RectangleShape2D_44mcj")
